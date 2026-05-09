@@ -1,0 +1,31 @@
+{
+  "name": "website-fillcal",
+  "version": "1.0.0",
+  "description": "Fillcal AI Voice Agents - Elite AI Voice Agents for Modern Businesses",
+  "main": "index.html",
+  "scripts": {
+    "build": "npm run build-css && npm run build-js",
+    "build-css": "npx tailwindcss -i ./input.css -o ./style.css --minify",
+    "build-js": "npx terser main.js -o main.min.js --compress --mangle",
+    "dev": "npx tailwindcss -i ./input.css -o ./style.css --watch",
+    "serve": "python -m http.server 3000",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "vercel-build": "npm run build"
+  },
+  "keywords": [
+    "ai",
+    "voice-agents",
+    "automation",
+    "scheduling",
+    "business"
+  ],
+  "author": "Fillcal AI",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "tailwindcss": "^3.4.19",
+    "terser": "^5.34.1"
+  }
+}

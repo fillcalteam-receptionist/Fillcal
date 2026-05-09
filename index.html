@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Fillcal</title>
+    <meta name="description"
+        content="Fillcal AI Voice Agents automate appointment setting 24/7. Never miss a client call again - scale your operations seamlessly. Professional AI scheduling for modern businesses." />
+
+    <!-- SEO Meta Tags -->
+    <meta name="keywords"
+        content="AI voice agents, appointment scheduling, business automation, virtual receptionist, AI scheduling, call answering, booking automation" />
+    <meta name="author" content="Fillcal AI" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://fillcal.ai" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fillcal.ai" />
+    <meta property="og:title" content="Fillcal | Elite AI Voice Agents for Modern Businesses" />
+    <meta property="og:description"
+        content="Fillcal AI Voice Agents automate appointment setting 24/7. Never miss a client call again - scale your operations seamlessly." />
+    <meta property="og:image" content="https://fillcal.ai/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://fillcal.ai" />
+    <meta property="twitter:title" content="Fillcal | Elite AI Voice Agents for Modern Businesses" />
+    <meta property="twitter:description"
+        content="Fillcal AI Voice Agents automate appointment setting 24/7. Never miss a client call again - scale your operations seamlessly." />
+    <meta property="twitter:image" content="https://fillcal.ai/assets/og-image.jpg" />
+
+    <link rel="stylesheet" href="style.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        @keyframes bubbleIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes bubbleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .demo-bubble {
+            opacity: 0;
+            animation: bubbleIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+                bubbleFloat 4s ease-in-out 1s infinite;
+        }
+
+        /* Mobile-specific styles (direct CSS, no Tailwind dependency) */
+        @media (max-width: 768px) {
+            #mobile-menu-btn {
+                display: flex !important;
+            }
+            .nav-links {
+                display: none !important;
+            }
+            #see-it-in-action {
+                display: none !important;
+            }
+            #hero-how-it-works {
+                display: none !important;
+            }
+        }
+        @media (min-width: 769px) {
+            #mobile-menu-btn,
+            #mobile-nav {
+                display: none !important;
+            }
+        }
+
+        .demo-bubble-emily {
+            animation-delay: 0.8s, 1.35s;
+        }
+
+        .demo-bubble-agent {
+            animation-delay: 2s, 2.55s;
+        }
+    </style>
+
+    <!-- GSAP + ScrollTrigger + ScrollToPlugin -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js" defer></script>
+    <script src="main.js" defer></script>
+</head>
+
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- ══════════════════════════════════════════════
+         NAVIGATION
+    ══════════════════════════════════════════════ -->
+    <header id="site-header">
+        <div class="nav-inner">
+            <!-- Logo -->
+            <a class="nav-logo" href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">
+                <img alt="Fillcal Logo" src="Logo (Fillcal).png" />
+                <span class="nav-logo-text">Fillcal</span>
+            </a>
+
+            <!-- Nav Links (desktop) -->
+            <nav class="nav-links hidden md:flex">
+                <a class="nav-link" href="#solutions">Solutions</a>
+                <a class="nav-link" href="#features">Features</a>
+                <a class="nav-link" href="#pricing">Pricing</a>
+                <a class="nav-link" href="#contact">Contact</a>
+            </nav>
+
+            <!-- CTA -->
+            <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                Book Demo
+                <span class="material-symbols-outlined arrow-icon" data-icon="arrow_forward">arrow_forward</span>
+            </button>
+
+            <!-- Mobile hamburger -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" style="display:none; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; border:none; background:transparent; cursor:pointer;">
+                <span class="material-symbols-outlined" style="font-size:1.5rem; color:#0A192F;" data-icon="menu">menu</span>
+            </button>
+        </div>
+
+        <!-- Mobile nav drawer -->
+        <div id="mobile-nav" style="display:none; margin-top:8px; padding:16px 20px; background:rgba(255,255,255,0.95); backdrop-filter:blur(18px); border-radius:16px; border:1px solid rgba(255,255,255,0.85); box-shadow:0 8px 32px rgba(10,25,47,0.08);">
+            <a class="nav-link" href="#solutions" onclick="closeMobileMenu()">Solutions</a>
+            <a class="nav-link" href="#features" onclick="closeMobileMenu()">Features</a>
+            <a class="nav-link" href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+            <a class="nav-link" href="#contact" onclick="closeMobileMenu()">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ══════════════════════════════════════════════
+             HERO SECTION
+        ══════════════════════════════════════════════ -->
+        <section class="relative min-h-screen flex flex-col items-center justify-center px-8 text-center pt-32 pb-24">
+
+            <!-- Main headline — shown FIRST -->
+            <h1 id="hero-headline"
+                class="text-6xl md:text-8xl font-black text-on-surface tracking-tight leading-[1.05] max-w-5xl mx-auto mb-8 mt-12 md:mt-20 text-center">
+                The AI Front Desk for Modern <span class="text-primary">Businesses.</span>
+            </h1>
+
+            <!-- Everything below loads together after headline -->
+            <div id="hero-rest">
+                <!-- Subtitle -->
+                <p id="hero-sub"
+                    class="text-xl text-secondary max-w-xl mx-auto mb-12 leading-relaxed font-medium text-center">
+                    Never miss a client call again. Automate your scheduling 24/7 and scale operations seamlessly with
+                    natural AI voice agents.
+                </p>
+                <!-- CTAs -->
+                <div id="hero-ctas" class="flex flex-wrap items-center justify-center gap-6">
+                    <button onclick="scrollToSection('contact')"
+                        class="flex items-center gap-3 bg-inverse-surface text-surface px-9 py-4 rounded-xl font-bold hover:gap-5 transition-all shadow-lg shadow-primary/20">
+                        Get Started
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+                    </button>
+                    <button id="hero-how-it-works" onclick="scrollToSection('see-it-in-action')"
+                        class="text-on-surface font-bold border-b-2 border-transparent hover:border-primary transition-all pb-1">How
+                        it works</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ══════════════════════════════════════════════
+             REST OF SITE
+        ══════════════════════════════════════════════ -->
+        <div id="site-main-content">
+
+            <!-- ══════════════════════════════════════════════
+                 SOLUTIONS v2 — Awwwards level
+            ══════════════════════════════════════════════ -->
+            <section id="solutions">
+                <div class="sol2-inner">
+
+                    <!-- ① Intro split header -->
+                    <div class="sol2-intro" id="sol2-intro">
+                        <div>
+                            <span class="sol2-hw"><span class="sol2-hl" id="sol2-h1">The Problem.</span></span>
+                            <span class="sol2-hw"><span class="sol2-hl" id="sol2-h2">The <em>Fix.</em></span></span>
+                        </div>
+                        <p class="sol2-intro-sub" id="sol2-sub">
+                            Two realities every service business faces —<br />
+                            and how Fillcal eliminates both, permanently.
+                        </p>
+                    </div>
+
+                    <!-- ② Problem rows -->
+                    <div class="sol2-rows-wrap">
+
+                        <!-- Problem 01 -->
+                        <div class="sol2-row is-problem">
+                            <div class="sol2-idx">01</div>
+                            <div>
+                                <div class="sol2-tag"><span class="sol2-tag-pip"></span>Problem</div>
+                                <div class="sol2-row-hw">
+                                    <h3 class="sol2-row-h">You lose 40% of leads because nobody answers.</h3>
+                                </div>
+                                <p class="sol2-row-body">Prospects calling after hours or during busy periods don't
+                                    leave voicemails — they call your competitor. Every unanswered ring is direct
+                                    revenue leaving your business, silently and constantly.</p>
+                            </div>
+                            <div class="sol2-metric">
+                                <div class="sol2-metric-num">40<span
+                                        style="font-size:0.5em; vertical-align:middle">%</span></div>
+                                <div class="sol2-metric-lbl">Leads lost to no-answer</div>
+                            </div>
+                        </div>
+
+                        <!-- Problem 02 -->
+                        <div class="sol2-row is-problem">
+                            <div class="sol2-idx">02</div>
+                            <div>
+                                <div class="sol2-tag"><span class="sol2-tag-pip"></span>Problem</div>
+                                <div class="sol2-row-hw">
+                                    <h3 class="sol2-row-h">Your best people are doing $15/hr admin work.</h3>
+                                </div>
+                                <p class="sol2-row-body">Skilled staff spend hours juggling call logs, rescheduling
+                                    appointments, and chasing confirmations. That's a systems failure — costing you in
+                                    payroll, burnout, and opportunity.</p>
+                            </div>
+                            <div class="sol2-metric">
+                                <div class="sol2-metric-num">3<span
+                                        style="font-size:0.5em; vertical-align:middle">hr</span></div>
+                                <div class="sol2-metric-lbl">Avg. daily admin wasted</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ③ Marquee panic band -->
+                    <div class="sol2-band">
+                        <div class="sol2-band-inner" aria-hidden="true">
+                            <span class="sol2-band-item">Missed Calls</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                            <span class="sol2-band-item">Lost Revenue</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                            <span class="sol2-band-item">Overworked Staff</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                            <span class="sol2-band-item">Unanswered Leads</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                            <span class="sol2-band-item">After-Hours Gaps</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                            <span class="sol2-band-item">Booking Errors</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                            <!-- duplicate for seamless loop -->
+                            <span class="sol2-band-item">Missed Calls</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                            <span class="sol2-band-item">Lost Revenue</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                            <span class="sol2-band-item">Overworked Staff</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                            <span class="sol2-band-item">Unanswered Leads</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                            <span class="sol2-band-item">After-Hours Gaps</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                            <span class="sol2-band-item">Booking Errors</span>
+                            <span class="sol2-band-item hi">&middot;</span>
+                        </div>
+                    </div>
+
+                    <!-- ④ Solution rows -->
+                    <div class="sol2-rows-wrap" style="border-top:none">
+
+                        <!-- Solution 03 -->
+                        <div class="sol2-row is-solution">
+                            <div class="sol2-idx">03</div>
+                            <div>
+                                <div class="sol2-tag"><span class="sol2-tag-pip"></span>Solution</div>
+                                <div class="sol2-row-hw">
+                                    <h3 class="sol2-row-h">Fillcal answers every call in under 2 seconds — 24/7.</h3>
+                                </div>
+                                <p class="sol2-row-body">Our AI voice agent picks up instantly, qualifies the lead with
+                                    natural conversation, books the appointment, and syncs it to your calendar. No hold
+                                    music. No voicemail. Zero missed revenue.</p>
+                            </div>
+                            <div class="sol2-metric">
+                                <div class="sol2-metric-num">100<span
+                                        style="font-size:0.45em; vertical-align:middle">%</span></div>
+                                <div class="sol2-metric-lbl">Call answer rate, always</div>
+                            </div>
+                        </div>
+
+                        <!-- Solution 04 -->
+                        <div class="sol2-row is-solution">
+                            <div class="sol2-idx">04</div>
+                            <div>
+                                <div class="sol2-tag"><span class="sol2-tag-pip"></span>Solution</div>
+                                <div class="sol2-row-hw">
+                                    <h3 class="sol2-row-h">Automate scheduling — give your team their time back.</h3>
+                                </div>
+                                <p class="sol2-row-body">Fillcal handles the full booking loop: confirmations,
+                                    rescheduling requests, follow-ups, and reminders. Your team focuses exclusively on
+                                    delivering great service — not managing calendars.</p>
+                            </div>
+                            <div class="sol2-metric">
+                                <div class="sol2-metric-num">3.5<span
+                                        style="font-size:0.5em; vertical-align:middle">&times;</span></div>
+                                <div class="sol2-metric-lbl">Revenue opportunity recovered</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ⑤ Bottom CTA strip -->
+                    <div class="sol2-cta-strip">
+                        <p class="sol2-cta-copy" id="sol2-cta-copy">
+                            Stop losing leads while you sleep.<br />
+                            <span>Fillcal is live in 48 hours.</span>
+                        </p>
+                        <button class="sol2-cta-btn" id="sol2-cta-btn" onclick="scrollToSection('pricing')">
+                            View Pricing
+                            <span class="material-symbols-outlined" style="font-size:17px"
+                                data-icon="arrow_outward">arrow_outward</span>
+                        </button>
+                    </div>
+
+                </div><!-- /sol2-inner -->
+            </section>
+
+            <!-- ══════════════════════════════════════════════
+                 DEMO VIDEO SECTION
+            ══════════════════════════════════════════════ -->
+            <section id="see-it-in-action" style="padding: 7rem 2rem; background: #f9f9ff;">
+                <div style="max-width: 920px; margin: 0 auto;">
+
+                    <!-- Section Header -->
+                    <div style="text-align:center; margin-bottom:3.5rem;">
+                        <div class="sol-eyebrow" style="display:inline-flex; margin-bottom:1.5rem;">
+                            <span class="sol-eyebrow-dot"></span>
+                            See It In Action
+                        </div>
+                        <h2
+                            style="font-size:clamp(2rem,5vw,3.2rem); font-weight:900; letter-spacing:-0.04em; color:#0A192F; line-height:1.1; margin-bottom:1rem;">
+                            Hear your AI receptionist<br>handle a real call.
+                        </h2>
+                        <p style="color:#506078; font-size:1.05rem; max-width:48ch; margin:0 auto; line-height:1.75;">
+                            Natural conversation. Instant booking. No hold music — just a seamless experience every
+                            caller loves.
+                        </p>
+                    </div>
+
+                    <!-- Video + Bubbles Container -->
+                    <div id="demo-video-container"
+                        style="position:relative; border-radius:2rem; overflow:hidden; border:2.5px solid #0A192F; box-shadow:0 40px 80px -20px rgba(10,25,47,0.22);">
+
+                        <!-- Video (paused by default, plays on button click) -->
+                        <video id="demo-video" muted loop playsinline style="width:100%; display:block; border-radius:1.9rem;">
+                            <source src="4035217-uhd_3840_2160_30fps.mp4" type="video/mp4">
+                        </video>
+
+                        <!-- Watch Video overlay (shown before play) -->
+                        <div id="video-overlay"
+                            style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(10,25,47,0.55); border-radius:1.9rem; cursor:pointer; transition:opacity 0.4s ease;">
+                            <div style="width:72px; height:72px; border-radius:50%; background:rgba(255,255,255,0.95); display:flex; align-items:center; justify-content:center; box-shadow:0 12px 40px rgba(0,0,0,0.3); margin-bottom:1rem;">
+                                <span class="material-symbols-outlined" style="font-size:2rem; color:#0A192F; margin-left:4px;" data-icon="play_arrow">play_arrow</span>
+                            </div>
+                            <span style="color:#fff; font-size:1.1rem; font-weight:700; letter-spacing:0.04em;">Watch Video</span>
+                        </div>
+
+                        <!-- Subtle gradient overlay bottom for bubble legibility -->
+                        <div
+                            style="position:absolute; inset:0; background:linear-gradient(to bottom, transparent 50%, rgba(10,25,47,0.25) 100%); pointer-events:none; border-radius:1.9rem;">
+                        </div>
+
+                        <!-- Bubble 1: Emily (white, top-right) -->
+                        <div class="demo-bubble demo-bubble-emily"
+                            style="position:absolute; top:14%; right:4%; max-width:270px;">
+                            <div
+                                style="background:#ffffff; border-radius:1.2rem 1.2rem 0.3rem 1.2rem; padding:14px 18px; box-shadow:0 12px 40px rgba(10,25,47,0.18);">
+                                <p
+                                    style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:#2d5fa4; margin:0 0 5px;">
+                                    Emily</p>
+                                <p
+                                    style="font-size:0.92rem; color:#0A192F; font-weight:500; line-height:1.5; margin:0;">
+                                    I want to book an appointment for tomorrow at 3PM
+                                </p>
+                            </div>
+                            <!-- Tail -->
+                            <div
+                                style="width:12px; height:12px; background:#ffffff; position:absolute; top:18px; right:-5px; transform:rotate(45deg); border-radius:0 2px 0 0;">
+                            </div>
+                        </div>
+
+                        <!-- Bubble 2: Voice Agent (dark navy, bottom-right) -->
+                        <div class="demo-bubble demo-bubble-agent"
+                            style="position:absolute; bottom:14%; right:4%; max-width:300px;">
+                            <div
+                                style="background:#0A192F; border-radius:1.2rem 1.2rem 0.3rem 1.2rem; padding:14px 18px; box-shadow:0 12px 40px rgba(10,25,47,0.45);">
+                                <div style="display:flex; align-items:center; gap:7px; margin-bottom:6px;">
+                                    <span
+                                        style="width:7px;height:7px;border-radius:50%;background:#86b3fe;display:inline-block;animation:pulse-dot 2s ease-in-out infinite;flex-shrink:0;"></span>
+                                    <p
+                                        style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:#86b3fe; margin:0;">
+                                        Fillcal Voice Agent</p>
+                                </div>
+                                <p
+                                    style="font-size:0.92rem; color:#c7d5f3; font-weight:500; line-height:1.5; margin:0;">
+                                    Yeah sure! Let me check the availability for tomorrow at 3PM...
+                                </p>
+                            </div>
+                            <!-- Tail -->
+                            <div
+                                style="width:12px; height:12px; background:#0A192F; position:absolute; top:18px; right:-5px; transform:rotate(45deg); border-radius:0 2px 0 0;">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ══════════════════════════════════════════════
+                 FEATURES GRID SECTION
+            ══════════════════════════════════════════════ -->
+            <section class="feat-outer" id="features">
+                <div class="feat-header-ctr">
+                    <div class="sol-eyebrow"
+                        style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.1); color:#fff;">
+                        <span class="sol-eyebrow-dot" style="background:#86b3fe"></span>
+                        Power Features
+                    </div>
+                    <h2>The intelligence<br />that scales you.</h2>
+                    <p>Stop paying for software that creates more work. Fillcal's features are designed to autonomously
+                        remove friction from your business loop.</p>
+                </div>
+
+                <div class="feat-grid">
+
+
+
+                    <!-- Card 01 -->
+                    <div class="feat-card-hc">
+                        <div class="feat-card-icon-wrap">
+                            <span class="material-symbols-outlined text-4xl" style="color:#86b3fe"
+                                data-icon="event_available">event_available</span>
+                        </div>
+                        <div class="feat-card-content">
+                            <h3>Calendar Symbiosis</h3>
+                            <p>Real-time, split-second integration with Google Calendar, Outlook, and your favorite
+                                CRMs. Fillcal checks availability and books instantly. No double bookings. Ever.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 02 -->
+                    <div class="feat-card-hc">
+                        <div class="feat-card-icon-wrap">
+                            <span class="material-symbols-outlined text-4xl" style="color:#fe8983"
+                                data-icon="settings_voice">settings_voice</span>
+                        </div>
+                        <div class="feat-card-content">
+                            <h3>Brand Persona Clones</h3>
+                            <p>You configure the tone. Speak in your brand's unique voice—whether that's a cheerful
+                                frontline receptionist or a sophisticated executive assistant. The AI dynamically
+                                adapts.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 03 -->
+                    <div class="feat-card-hc">
+                        <div class="feat-card-icon-wrap">
+                            <span class="material-symbols-outlined text-4xl" style="color:#e6e5e5"
+                                data-icon="analytics">analytics</span>
+                        </div>
+                        <div class="feat-card-content">
+                            <h3>Revenue Telemetry</h3>
+                            <p>Detailed, granular dashboards showing you exact call transcripts, conversion data, and —
+                                most importantly — a dollar value of the revenue Fillcal has captured for you.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 04 -->
+                    <div class="feat-card-hc">
+                        <div class="feat-card-icon-wrap">
+                            <span class="material-symbols-outlined text-4xl" style="color:#86b3fe"
+                                data-icon="quick_reference_all">quick_reference_all</span>
+                        </div>
+                        <div class="feat-card-content">
+                            <h3>Contextual Memory</h3>
+                            <p>The AI remembers previous callers. "Hi Sarah, calling about that plumbing issue from last
+                                week?" Let your customers experience true VIP treatment through automation.</p>
+                        </div>
+                    </div>
+
+                </div> <!-- End feat-grid -->
+            </section>
+            <!-- Pricing Section -->
+            <section class="py-32 px-8 max-w-5xl mx-auto" id="pricing">
+
+                <div class="text-center mb-16 reveal-up">
+                    <div class="sol-eyebrow" style="display:inline-flex; margin-bottom:1.5rem;">
+                        <span class="sol-eyebrow-dot"></span>
+                        Simple Pricing
+                    </div>
+                    <h2 class="text-5xl font-black tracking-tighter mb-4">One plan. Everything included.</h2>
+                    <p class="text-xl text-secondary max-w-xl mx-auto">No tiers. No hidden fees. No surprises. Get the
+                        full power of Fillcal AI for one flat monthly rate.</p>
+                </div>
+
+                <!-- Single Plan Card -->
+                <div class="reveal-up"
+                    style="background: #0A192F; border-radius: 2.5rem; overflow: hidden; box-shadow: 0 40px 80px -20px rgba(10,25,47,0.4);">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr;" class="pricing-card-grid">
+
+                        <!-- Left: Features -->
+                        <div style="padding: 3.5rem; border-right: 1px solid rgba(255,255,255,0.08);">
+                            <div
+                                style="display:inline-flex; align-items:center; gap:8px; background:rgba(134,179,254,0.12); border:1px solid rgba(134,179,254,0.25); border-radius:999px; padding:5px 14px; font-size:0.7rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#86b3fe; margin-bottom:2rem;">
+                                <span
+                                    style="width:6px;height:6px;border-radius:50%;background:#86b3fe;display:inline-block;"></span>
+                                Full Access
+                            </div>
+                            <h3
+                                style="font-size:1.8rem; font-weight:900; color:#f6f7ff; letter-spacing:-0.03em; margin-bottom:0.5rem;">
+                                The Complete Plan</h3>
+                            <p style="color:#8f9db9; font-size:0.95rem; line-height:1.7; margin-bottom:2.5rem;">
+                                Everything you need to automate your front desk and never miss a lead — from day one.
+                            </p>
+
+                            <ul
+                                style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1rem;">
+                                <li
+                                    style="display:flex; align-items:center; gap:12px; color:#c7d5f3; font-size:0.95rem; font-weight:500;">
+                                    <span class="material-symbols-outlined" data-icon="check_circle"
+                                        style="color:#86b3fe; font-size:1.2rem;">check_circle</span> 24/7 AI Voice Agent
+                                    — always on, always answering
+                                </li>
+                                <li
+                                    style="display:flex; align-items:center; gap:12px; color:#c7d5f3; font-size:0.95rem; font-weight:500;">
+                                    <span class="material-symbols-outlined" data-icon="check_circle"
+                                        style="color:#86b3fe; font-size:1.2rem;">check_circle</span> Real-time Calendar
+                                    Sync (Google, Outlook & more)
+                                </li>
+                                <li
+                                    style="display:flex; align-items:center; gap:12px; color:#c7d5f3; font-size:0.95rem; font-weight:500;">
+                                    <span class="material-symbols-outlined" data-icon="check_circle"
+                                        style="color:#86b3fe; font-size:1.2rem;">check_circle</span> Custom Brand
+                                    Persona & Voice
+                                </li>
+                                <li
+                                    style="display:flex; align-items:center; gap:12px; color:#c7d5f3; font-size:0.95rem; font-weight:500;">
+                                    <span class="material-symbols-outlined" data-icon="check_circle"
+                                        style="color:#86b3fe; font-size:1.2rem;">check_circle</span> Automated
+                                    Confirmations, Reminders & Follow-ups
+                                </li>
+                                <li
+                                    style="display:flex; align-items:center; gap:12px; color:#c7d5f3; font-size:0.95rem; font-weight:500;">
+                                    <span class="material-symbols-outlined" data-icon="check_circle"
+                                        style="color:#86b3fe; font-size:1.2rem;">check_circle</span> Revenue &
+                                    Performance Analytics Dashboard
+                                </li>
+                                <li
+                                    style="display:flex; align-items:center; gap:12px; color:#c7d5f3; font-size:0.95rem; font-weight:500;">
+                                    <span class="material-symbols-outlined" data-icon="check_circle"
+                                        style="color:#86b3fe; font-size:1.2rem;">check_circle</span> Contextual Caller
+                                    Memory (VIP experience)
+                                </li>
+                                <li
+                                    style="display:flex; align-items:center; gap:12px; color:#c7d5f3; font-size:0.95rem; font-weight:500;">
+                                    <span class="material-symbols-outlined" data-icon="check_circle"
+                                        style="color:#86b3fe; font-size:1.2rem;">check_circle</span> Dedicated
+                                    Onboarding — live in 48 hours
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Right: Price + CTA -->
+                        <div
+                            style="padding: 3.5rem; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background: rgba(134,179,254,0.04);">
+                            <p
+                                style="font-size:0.75rem; font-weight:800; letter-spacing:0.15em; text-transform:uppercase; color:#8f9db9; margin-bottom:1rem;">
+                                Monthly Flat Rate</p>
+                            <div
+                                style="display:flex; align-items:flex-start; justify-content:center; gap:4px; margin-bottom:0.5rem;">
+                                <span
+                                    style="font-size:2rem; font-weight:900; color:#86b3fe; margin-top:0.6rem;">$</span>
+                                <span
+                                    style="font-size:6rem; font-weight:900; color:#f6f7ff; letter-spacing:-0.05em; line-height:1;">150</span>
+                            </div>
+                            <p style="color:#8f9db9; font-size:0.9rem; margin-bottom:2.5rem;">per month &bull; cancel
+                                anytime</p>
+
+                            <div
+                                style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:1.5rem; padding:1.25rem 2rem; margin-bottom:2.5rem; width:100%;">
+                                <p
+                                    style="color:#86b3fe; font-size:0.8rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.4rem;">
+                                    No setup fees</p>
+                                <p style="color:#8f9db9; font-size:0.85rem; line-height:1.6;">Full access from day one.
+                                    We handle the entire setup so you can focus on your business.</p>
+                            </div>
+
+                            <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+                                style="width:100%; background:#ffffff; color:#0A192F; border:none; border-radius:999px; padding:18px 32px; font-size:1rem; font-weight:900; letter-spacing:0.02em; cursor:pointer; transition:all 0.25s ease; margin-bottom:1rem; display:flex; align-items:center; justify-content:center; gap:10px; box-shadow: 0 8px 32px rgba(255,255,255,0.15);"
+                                onmouseover="this.style.background='#f0f3ff'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 16px 48px rgba(255,255,255,0.25)'"
+                                onmouseout="this.style.background='#ffffff'; this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 32px rgba(255,255,255,0.15)'">
+                                Get Started Today
+                                <span class="material-symbols-outlined" data-icon="arrow_forward"
+                                    style="font-size:1rem;">arrow_forward</span>
+                            </button>
+                            <p style="color:#506078; font-size:0.78rem;">No credit card required to start</p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Contact Section -->
+            <section class="py-32 px-8 max-w-7xl mx-auto" id="contact">
+                <div class="bg-primary text-on-primary rounded-[4rem] p-12 md:p-24 overflow-hidden relative shadow-2xl">
+                    <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl -mr-48 -mt-48"></div>
+                    <div class="grid lg:grid-cols-2 gap-20 relative z-10 items-center">
+                        <div class="reveal-left">
+                            <h2 class="text-5xl font-black tracking-tight mb-8">Connect with <br /> our team</h2>
+                            <p class="text-xl text-primary-fixed-dim mb-12 max-w-md">Ready to modernize your front desk?
+                                Fill out the form and our solutions experts will reach out to discuss your custom voice
+                                agent needs.</p>
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
+                                        <span class="material-symbols-outlined" data-icon="mail">mail</span>
+                                    </div>
+                                    <span class="text-lg font-medium">fillcal.team@gmail.com</span>
+                                </div>
+                            </div>
+                        </div>
+                        <form id="contact-form" class="space-y-5 bg-white p-10 rounded-3xl text-on-surface shadow-2xl reveal-right">
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div class="space-y-2">
+                                    <label
+                                        class="text-xs font-bold uppercase tracking-widest text-secondary ml-1">First Name</label>
+                                    <input id="firstName" name="firstName"
+                                        class="w-full bg-surface-container-low border-none rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary transition-all"
+                                        placeholder="John" required="" type="text" />
+                                </div>
+                                <div class="space-y-2">
+                                    <label
+                                        class="text-xs font-bold uppercase tracking-widest text-secondary ml-1">Last Name</label>
+                                    <input id="lastName" name="lastName"
+                                        class="w-full bg-surface-container-low border-none rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary transition-all"
+                                        placeholder="Doe" required="" type="text" />
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label
+                                    class="text-xs font-bold uppercase tracking-widest text-secondary ml-1">Email</label>
+                                <input id="email" name="email"
+                                    class="w-full bg-surface-container-low border-none rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary transition-all"
+                                    placeholder="email@business.com" required="" type="email" />
+                            </div>
+                            <div class="space-y-2">
+                                <label
+                                    class="text-xs font-bold uppercase tracking-widest text-secondary ml-1">Message</label>
+                                <textarea id="message" name="message"
+                                    class="w-full bg-surface-container-low border-none rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary transition-all min-h-[120px]"
+                                    placeholder="How can we help you?" required=""></textarea>
+                            </div>
+                            <button id="submit-btn"
+                                class="w-full bg-primary text-on-primary py-5 rounded-2xl font-bold text-lg hover:opacity-90 transition-opacity mt-4">Send
+                                Message</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </div><!-- /site-main-content -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-16 border-t border-blue-100/10 bg-slate-50">
+        <div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto gap-8">
+            <div class="flex flex-col gap-4">
+                <span class="text-lg font-bold text-blue-900">Fillcal</span>
+                <p class="text-slate-500 text-sm"> 2024 Fillcal AI. Next-generation voice intelligence.</p>
+            </div>
+            <!-- Links removed -->
+            <div class="flex gap-4">
+                <span class="material-symbols-outlined text-slate-400 hover:text-blue-600 cursor-pointer"
+                    data-icon="share">share</span>
+                <span class="material-symbols-outlined text-slate-400 hover:text-blue-600 cursor-pointer"
+                    data-icon="language">language</span>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
